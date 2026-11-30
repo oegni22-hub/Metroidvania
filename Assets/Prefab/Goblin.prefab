@@ -121,6 +121,7 @@ MonoBehaviour:
   lifeBar: {fileID: 3796280051108702726}
   lifeBarBackground: {fileID: 1549533655621864802}
   attackRate: 2
+  deathSound: {fileID: 8300000, guid: 88448bd13eff48049b89690aefe36895, type: 3}
   lanzaPrefab: {fileID: 7746202177879400626, guid: 8b7dbbb357a1d6f4fb22877e16138b81, type: 3}
   lanzaSpawnPoint: {fileID: 2209860243837503266}
 --- !u!1 &3134719709900801105

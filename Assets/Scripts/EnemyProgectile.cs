@@ -6,6 +6,7 @@ public class EnemyProgectile : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] private float damage;
     [SerializeField] private float duration;
+    [SerializeField] private AudioClip playerImpact, impact;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,10 +28,12 @@ public class EnemyProgectile : MonoBehaviour
         {
             //auch
             col.gameObject.GetComponent<PlayerController>().TakeDamage(damage);
+            AudioManager.instance.PlaySfx(playerImpact);
             Destroy(gameObject);
         }
         else
         {
+            AudioManager.instance.PlaySfx(impact);
             Destroy(gameObject);
         }
     }

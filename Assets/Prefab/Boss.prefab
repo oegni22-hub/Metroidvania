@@ -213,6 +213,7 @@ MonoBehaviour:
   lifeBar: {fileID: 8287319948025063510}
   lifeBarBackground: {fileID: 5585797700195614816}
   attackRate: 0
+  deathSound: {fileID: 8300000, guid: 361d82c6892b79e44abf69d55bfbd417, type: 3}
   bossState: 0
   hitSprite: {fileID: 6650529810341041105}
   gema: {fileID: 8985649147297253879, guid: a3207109819159f42b092d09102e4d02, type: 3}

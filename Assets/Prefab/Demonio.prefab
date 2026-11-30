@@ -322,6 +322,7 @@ MonoBehaviour:
   lifeBar: {fileID: 2072429969240628671}
   lifeBarBackground: {fileID: 793296336086758272}
   attackRate: 4
+  deathSound: {fileID: 8300000, guid: 88448bd13eff48049b89690aefe36895, type: 3}
 --- !u!1 &8547702773746133514
 GameObject:
   m_ObjectHideFlags: 0

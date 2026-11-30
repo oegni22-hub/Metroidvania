@@ -2504,10 +2504,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
   speed: 8
-  damage: 3
+  damage: 10
   duration: 3
   explosionParticles: {fileID: 9139216758147214399}
   explosionDuration: 0.3
+  collision: {fileID: 8300000, guid: 6abd50023bfff594cb84afad988508ad, type: 3}
 --- !u!1 &6912601213187897075
 GameObject:
   m_ObjectHideFlags: 0

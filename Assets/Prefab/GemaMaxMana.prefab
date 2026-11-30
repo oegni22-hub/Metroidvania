@@ -2511,3 +2511,4 @@ MonoBehaviour:
   id: AugMaxMana
   message: Has conseguido un augmento de mana
   particles: {fileID: 4576440351192382902}
+  gema: {fileID: 8300000, guid: 1669ccb1ab783e54b9fd10445c307ff5, type: 3}

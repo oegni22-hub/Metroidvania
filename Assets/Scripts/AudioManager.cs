@@ -66,16 +66,32 @@ public class AudioManager : MonoBehaviour
         ambientSource.Play();
     }
 
-    public void PlaySfx(AudioClip _clip)
+    public void PlaySfx(AudioClip _clip, bool loop = false)
     {
-        for (int i = 0; i < sfxSource.Length; i++)
+        if (loop == false)
         {
-            if (sfxSource[i].isPlaying == false)
+            for (int i = 0; i < sfxSource.Length; i++)
             {
-                sfxSource[i].clip = _clip;
-                sfxSource[i].loop = true;
-                sfxSource[i].Play();
-                break;
+                if (sfxSource[i].isPlaying == false)
+                {
+                    sfxSource[i].clip = _clip;
+                    sfxSource[i].loop = false;
+                    sfxSource[i].Play();
+                    break;
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < sfxSource.Length; i++)
+            {
+                if (sfxSource[i].isPlaying == false)
+                {
+                    sfxSource[i].clip = _clip;
+                    sfxSource[i].loop = true;
+                    sfxSource[i].Play();
+                    break;
+                }
             }
         }
     }

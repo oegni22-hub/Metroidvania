@@ -6,8 +6,11 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float speed;
     [SerializeField] private float jumpForce;
+    
+    [Header("Inmunity")]
     [SerializeField] private float inmunityTime;
     [SerializeField] private AnimationCurve inmunityAnim;
+    
     [Header("Dash")]
     [SerializeField] private float dashSpeed;
     private bool dash = true;
@@ -19,6 +22,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject fire;
     [SerializeField] private float fireVelocity;
     [SerializeField] private float fireExpence;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip magic;
+    [SerializeField] private AudioClip potion, deathSound, dashSound, jumpSound;
     
     private int jumpCount;
     private int comboCount;
@@ -67,11 +74,10 @@ public class PlayerController : MonoBehaviour
         //Dash
         if (Input.GetKeyDown(KeyCode.Q) && dash)
         {
-            Debug.Log("Dash");
             dash = false;
             animator.SetTrigger("Dash");
+            AudioManager.instance.PlaySfx(dashSound);
             StartCoroutine(DashDuration());
-            
         }
         
         //Animation
@@ -115,6 +121,7 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2 (rb.linearVelocityX, jumpForce);
             animator.SetBool("Jump", true);
             jumpCount++;
+            AudioManager.instance.PlaySfx(jumpSound);
         }
 
         //Attack
@@ -137,6 +144,7 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetTrigger("Magic");
             Instantiate(fire, new Vector3(transform.position.x, transform.position.y + 0.7f, transform.position.z), transform.rotation);
+            AudioManager.instance.PlaySfx(magic);
             GameManager.instance.gameData.Mana -= fireExpence;
             lm.UpdateManaBar();
             canMove = false;
@@ -148,6 +156,7 @@ public class PlayerController : MonoBehaviour
         {
             GameManager.instance.gameData.PotionsCount -= 1;
             lm.UpdatePocionesText();
+            AudioManager.instance.PlaySfx(potion);
             StartCoroutine(LifeRecharge());
         }
     }
@@ -271,6 +280,7 @@ public class PlayerController : MonoBehaviour
             GetComponent<Collider2D>().enabled = false;
             rb.linearVelocity  = Vector2.zero;
             lm.GameOver();
+            AudioManager.instance.PlaySfx(deathSound);
         }
         else if (GameManager.instance.gameData.Life > 0)
         {

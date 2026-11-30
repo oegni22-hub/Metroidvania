@@ -9,6 +9,7 @@ public class SaveStoneController : MonoBehaviour
     [SerializeField] private ParticleSystem particles;
     [SerializeField] private SpriteRenderer brilloPiedra;
     [SerializeField] private float animSpeed;
+    [SerializeField] private AudioClip saveSound;
     private LevelManager lm;
 
     private void Start()
@@ -26,6 +27,7 @@ public class SaveStoneController : MonoBehaviour
                 //GUARDAR
                 GameManager.instance.gameData.Scene = SceneManager.GetActiveScene().buildIndex;
                 GameManager.instance.gameData.SavePosition = transform.position;
+                AudioManager.instance.PlaySfx(saveSound);
                 //curar
                 GameManager.instance.gameData.Life = GameManager.instance.gameData.MaxLife;
                 lm.UpdateLifeBar();

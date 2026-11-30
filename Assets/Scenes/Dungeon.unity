@@ -2782,6 +2782,7 @@ MonoBehaviour:
   id: DobleJump
   message: Has conseguido el doble salto
   particles: {fileID: 219405671}
+  gema: {fileID: 8300000, guid: 1669ccb1ab783e54b9fd10445c307ff5, type: 3}
 --- !u!1 &185406132
 GameObject:
   m_ObjectHideFlags: 0
@@ -5642,6 +5643,7 @@ MonoBehaviour:
   id: AugMaxLife
   message: Has conseguido un augmento de vida
   particles: {fileID: 121465534}
+  gema: {fileID: 8300000, guid: 1669ccb1ab783e54b9fd10445c307ff5, type: 3}
 --- !u!58 &411813103
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -6192,15 +6194,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01faeebd0ddd4864eb7f3a35f4dde8d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  lifeBar: {fileID: 1957008549}
-  manaBar: {fileID: 1255103095}
-  pocionesText: {fileID: 1211908808}
   spawnPoint:
   - {fileID: 845526732}
   - {fileID: 1438404558}
   gemsPanel: {fileID: 1167001117}
   gameOverPanel: {fileID: 1636155454}
   winPanel: {fileID: 0}
+  lifeBar: {fileID: 1957008549}
+  manaBar: {fileID: 1255103095}
+  pocionesText: {fileID: 1211908808}
+  themeSong: {fileID: 8300000, guid: 018aac8249d84554883eb941d551e2f2, type: 3}
 --- !u!4 &585331294
 Transform:
   m_ObjectHideFlags: 0
@@ -6348,6 +6351,50 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aa222b1584debd94890edae66003b67e, type: 3}
+--- !u!1 &650746189
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 650746191}
+  - component: {fileID: 650746190}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &650746190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 650746189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33262fccaca881446abc418fec28cfac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!4 &650746191
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 650746189}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -95.97173, y: -10.53867, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &661530342
 GameObject:
   m_ObjectHideFlags: 0
@@ -6592,7 +6639,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 585331293}
         m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
         m_MethodName: RestartButton
         m_Mode: 1
@@ -23611,6 +23658,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 585331294}
   - {fileID: 828163326}
+  - {fileID: 650746191}
   - {fileID: 1470255994}
   - {fileID: 544671848}
   - {fileID: 1051784252}

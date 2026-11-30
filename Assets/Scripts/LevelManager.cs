@@ -6,12 +6,16 @@ using UnityEngine.UI;
 
 public class LevelManager : MonoBehaviour
 {
+    [SerializeField] private Transform [] spawnPoint;
+    [SerializeField] private GameObject gemsPanel, gameOverPanel, winPanel;
+
+    [Header("Player Visible Data")]
     [SerializeField] private Image lifeBar;
     [SerializeField] private Image manaBar;
     [SerializeField] private TextMeshProUGUI pocionesText;
     
-    [SerializeField] private Transform [] spawnPoint;
-    [SerializeField] private GameObject gemsPanel, gameOverPanel, winPanel;
+    [Header("Musica")] 
+    [SerializeField] private AudioClip themeSong;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,6 +36,8 @@ public class LevelManager : MonoBehaviour
             player.position = spawnPoint[GameManager.instance.doorToGo].position;
             player.rotation = spawnPoint[GameManager.instance.doorToGo].rotation;
         }
+        
+        AudioManager.instance.PlayMusic(themeSong);
     }
 
     // Update is called once per frame

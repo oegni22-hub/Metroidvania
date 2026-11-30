@@ -3,6 +3,7 @@ using UnityEngine;
 public class ControllAnimatorPlayer : MonoBehaviour
 {
     private PlayerController player;
+    [SerializeField] private AudioClip landImpact;
 
     void Start()
     {
@@ -22,5 +23,10 @@ public class ControllAnimatorPlayer : MonoBehaviour
     public void FinishHardAttack()
     {
         player.FinishHardAttack();
+    }
+
+    public void Land()
+    {
+        AudioManager.instance.PlaySfx(landImpact);
     }
 }

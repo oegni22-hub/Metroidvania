@@ -9,6 +9,7 @@ public class PlayerProjectile : MonoBehaviour
     [SerializeField] private ParticleSystem explosionParticles;
     private Animator animator;
     [SerializeField] private float explosionDuration;
+    [SerializeField] private AudioClip collision;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,12 +35,14 @@ public class PlayerProjectile : MonoBehaviour
             col.gameObject.GetComponent<EnemyController>().TakeDamage(damage);
             animator.SetTrigger("Collision");
             rb.linearVelocity = Vector3.zero;
+            AudioManager.instance.PlaySfx(collision);
             Destroy(gameObject, explosionDuration);
         }
         else
         {
             animator.SetTrigger("Collision");
             rb.linearVelocity = Vector3.zero;
+            AudioManager.instance.PlaySfx(collision);
             Destroy(gameObject, explosionDuration);
         }
     }

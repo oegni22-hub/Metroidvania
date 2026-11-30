@@ -11,6 +11,8 @@ public class EnemyController : MonoBehaviour
     [SerializeField] protected SpriteRenderer lifeBar;
     [SerializeField] protected SpriteRenderer lifeBarBackground;
     [SerializeField] protected float attackRate;
+    [Header("Audio")]
+    [SerializeField] protected AudioClip deathSound;
 
     protected bool isDead;
     protected bool following;
@@ -99,6 +101,7 @@ public class EnemyController : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             lifeBar.size = new Vector2(0, lifeBar.size.y);
             lifeBarBackground.size = new Vector2(0, lifeBarBackground.size.y);
+            AudioManager.instance.PlaySfx(deathSound);
         }
         else
         {

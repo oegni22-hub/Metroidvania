@@ -6,6 +6,7 @@ public class Gema : MonoBehaviour
     [SerializeField] private string id;
     public string message;
     [SerializeField] private ParticleSystem particles;
+    [SerializeField] private AudioClip gema;
     private LevelManager lm;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -76,6 +77,7 @@ public class Gema : MonoBehaviour
                     
                     break;
             }
+            AudioManager.instance.PlaySfx(gema);
             
         }
     }

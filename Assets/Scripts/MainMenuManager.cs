@@ -7,11 +7,14 @@ public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] private GameObject menuInicio, slotMenu;
     [SerializeField] private GameObject [] slotButtons;
+    [Header("Audio")]
+    [SerializeField] private AudioClip theme;
+    [SerializeField] private AudioClip select, confirm;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        AudioManager.instance.PlayMusic(theme);
     }
 
     // Update is called once per frame
@@ -25,6 +28,7 @@ public class MainMenuManager : MonoBehaviour
         slotMenu.SetActive(true);
         menuInicio.SetActive(false);
         slotMenu.transform.GetChild(2).GetComponent<Button>().Select();
+        AudioManager.instance.PlaySfx(select);
 
         for (int i = 0; i < slotButtons.Length; i++)
         {
@@ -42,11 +46,13 @@ public class MainMenuManager : MonoBehaviour
     {
         menuInicio.SetActive(true);
         slotMenu.SetActive(false);
+        AudioManager.instance.PlaySfx(select);
         menuInicio.transform.GetChild(0).GetComponent<Button>().Select();
     }
 
     public void ExitGame()
     {
+        AudioManager.instance.PlaySfx(select);
         Application.Quit();
     }
     
@@ -65,6 +71,7 @@ public class MainMenuManager : MonoBehaviour
             GameManager.instance.gameData = inicio;
             GameManager.instance.scenarioData = scene;
         }
+        AudioManager.instance.PlaySfx(select);
         SceneManager.LoadScene(GameManager.instance.gameData.Scene);
     }
 }
