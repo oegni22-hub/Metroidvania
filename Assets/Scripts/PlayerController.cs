@@ -1,5 +1,6 @@
 using System.Collections;
 using Mono.Cecil;
+using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -25,11 +26,13 @@ public class PlayerController : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioClip magic;
-    [SerializeField] private AudioClip potion, deathSound, dashSound, jumpSound;
+    [SerializeField] private AudioClip potion, deathSound, dashSound, jumpSound, swordSound, swordHardAttack, stepsSound;
     
     private int jumpCount;
     private int comboCount;
     private bool canMove = true;
+    private bool moving = false;
+    private bool isGrounded;
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -44,6 +47,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator =transform.GetChild(0).GetComponent<Animator>();
         lm = GameObject.Find("LevelManager").GetComponent<LevelManager>();
+        StartCoroutine(Steps());
     }
 
     // Update is called once per frame
@@ -51,6 +55,7 @@ public class PlayerController : MonoBehaviour
     {
         if (!canMove)
         {
+            moving = false;
             return;
         }
         //Move
@@ -65,10 +70,12 @@ public class PlayerController : MonoBehaviour
         if (inputX > 0)
         {
             transform.eulerAngles = Vector3.zero;
+            moving = true;
         }
         else if (inputX < 0)
         {
             transform.eulerAngles = new Vector3(0, 180, 0);
+            moving = true;
         }
         
         //Dash
@@ -92,7 +99,7 @@ public class PlayerController : MonoBehaviour
         
         //Jump
         Collider2D [] temp = Physics2D.OverlapCircleAll(transform.position, 0.01f);
-        bool isGrounded = false;
+        isGrounded = false;
         for (int i = 0; i < temp.Length; i++)
         {
             if (temp[i].tag == "Ground")
@@ -129,6 +136,7 @@ public class PlayerController : MonoBehaviour
         {
             comboCount  = Mathf.Clamp(comboCount+1, 0, 2);
             animator.SetInteger("Combo", comboCount);
+            AudioManager.instance.PlaySfx(swordSound);
         }
         
         //Hard Attack
@@ -137,6 +145,7 @@ public class PlayerController : MonoBehaviour
             animator.SetTrigger("HardAttack");
             canMove = false;
             rb.linearVelocityX = 0;
+            AudioManager.instance.PlaySfx(swordHardAttack);
         }
         
         //Magic Attack
@@ -161,6 +170,19 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    IEnumerator Steps()
+    {
+        while (GameManager.instance.gameData.Life > 0)
+        {
+            if (moving && isGrounded)
+            {
+                AudioManager.instance.PlaySfx(stepsSound);
+                moving = false;
+            }
+            yield return new WaitForSeconds(0.3f);
+        }
+    }
+
     IEnumerator LifeRecharge()
     {
         float newLife = Mathf.Clamp(GameManager.instance.gameData.Life +25, GameManager.instance.gameData.Life, GameManager.instance.gameData.MaxLife);
@@ -169,7 +191,7 @@ public class PlayerController : MonoBehaviour
         {
             t += Time.deltaTime;
             GameManager.instance.gameData.Life = Mathf.Lerp(GameManager.instance.gameData.Life, newLife, t);
-            lm.UpdateLifeBar();
+            lm.UpdateLifeBar(true);
             yield return null;
         }
     }

@@ -195,3 +195,5 @@ MonoBehaviour:
   speed: 0
   damage: 2
   duration: 4
+  playerImpact: {fileID: 0}
+  impact: {fileID: 8300000, guid: dcab1cdedadfbba45979cc79d10c47ef, type: 3}

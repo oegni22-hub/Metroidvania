@@ -231,9 +231,14 @@ MonoBehaviour:
   lifeBar: {fileID: 906083930581687862}
   lifeBarBackground: {fileID: 8136708688622565075}
   attackRate: 3
+  hitSound: {fileID: 8300000, guid: feb77d4a0a5d3fa4f85b10f5d5cc56cb, type: 3}
+  deathSound: {fileID: 8300000, guid: 9a06ad7ec1e6c054fabfcfce9dab7dc5, type: 3}
+  growlSound: {fileID: 0}
+  playerHitSound: {fileID: 8300000, guid: e9252a6b94d20e04d840b978db054f5e, type: 3}
   comboAmount: 3
   escupitajo: {fileID: 2021459648333708712, guid: 6e83bb63e41c82648bd404320f8947db, type: 3}
   escupitajoSpawn: {fileID: 1465951531850436595}
+  throwSound: {fileID: 8300000, guid: 4a5bab460c11e7440a1afb6adfca3e42, type: 3}
 --- !u!1 &5066188025409804195
 GameObject:
   m_ObjectHideFlags: 0

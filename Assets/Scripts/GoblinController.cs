@@ -5,6 +5,9 @@ public class GoblinController : EnemyController
     [SerializeField] private GameObject lanzaPrefab;
     [SerializeField] private Transform lanzaSpawnPoint;
     
+    [Header("Audio")]
+    [SerializeField] private AudioClip throwSound;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,5 +28,6 @@ public class GoblinController : EnemyController
     public void LanzarLanza()
     {
         Instantiate(lanzaPrefab, lanzaSpawnPoint.position, lanzaSpawnPoint.rotation);
+        AudioManager.instance.PlaySfx(throwSound);
     }
 }

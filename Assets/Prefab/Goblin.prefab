@@ -121,9 +121,12 @@ MonoBehaviour:
   lifeBar: {fileID: 3796280051108702726}
   lifeBarBackground: {fileID: 1549533655621864802}
   attackRate: 2
-  deathSound: {fileID: 8300000, guid: 88448bd13eff48049b89690aefe36895, type: 3}
+  hitSound: {fileID: 8300000, guid: 5dd9ca3385b40e04c9f400283cef6f11, type: 3}
+  deathSound: {fileID: 8300000, guid: 5dd9ca3385b40e04c9f400283cef6f11, type: 3}
+  growlSound: {fileID: 8300000, guid: 4f4bb98fa2f54824d8314bd41397fa2d, type: 3}
   lanzaPrefab: {fileID: 7746202177879400626, guid: 8b7dbbb357a1d6f4fb22877e16138b81, type: 3}
   lanzaSpawnPoint: {fileID: 2209860243837503266}
+  throwSound: {fileID: 8300000, guid: 4a5bab460c11e7440a1afb6adfca3e42, type: 3}
 --- !u!1 &3134719709900801105
 GameObject:
   m_ObjectHideFlags: 0

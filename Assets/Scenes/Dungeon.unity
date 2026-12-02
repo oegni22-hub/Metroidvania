@@ -5563,6 +5563,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
   loQueAbra: {fileID: 1793928539}
+  palancaSound: {fileID: 8300000, guid: 1143c0274d390614ca8a0b65c63bbdbe, type: 3}
+  doorSound: {fileID: 8300000, guid: e7aad9aee3a139e44bfa041b20a406d6, type: 3}
 --- !u!61 &395665954
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6204,6 +6206,7 @@ MonoBehaviour:
   manaBar: {fileID: 1255103095}
   pocionesText: {fileID: 1211908808}
   themeSong: {fileID: 8300000, guid: 018aac8249d84554883eb941d551e2f2, type: 3}
+  magicRechargeSound: {fileID: 8300000, guid: dadc981cf9a87f746b9646d1b6526154, type: 3}
 --- !u!4 &585331294
 Transform:
   m_ObjectHideFlags: 0

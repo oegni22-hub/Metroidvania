@@ -103,7 +103,7 @@ public class AudioManager : MonoBehaviour
         {
             t += Time.deltaTime;
             _next.volume = Mathf.Lerp(0, 1, t);
-            _current.volume = Mathf.Lerp(0, 1, t);
+            _current.volume = Mathf.Lerp(1, 0, t);
             yield return null;
         }
     }

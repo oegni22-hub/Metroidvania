@@ -133,6 +133,8 @@ MonoBehaviour:
   speed: 6
   damage: 1
   duration: 3
+  playerImpact: {fileID: 8300000, guid: e9252a6b94d20e04d840b978db054f5e, type: 3}
+  impact: {fileID: 8300000, guid: 47ebc27fa3bc50246982b82205bc207a, type: 3}
 --- !u!50 &3364974910057599680
 Rigidbody2D:
   serializedVersion: 5

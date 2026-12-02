@@ -12,7 +12,8 @@ public class EnemyController : MonoBehaviour
     [SerializeField] protected SpriteRenderer lifeBarBackground;
     [SerializeField] protected float attackRate;
     [Header("Audio")]
-    [SerializeField] protected AudioClip deathSound;
+    [SerializeField] protected AudioClip hitSound;
+    [SerializeField] protected AudioClip deathSound, growlSound, playerHitSound, attackingSound;
 
     protected bool isDead;
     protected bool following;
@@ -64,6 +65,7 @@ public class EnemyController : MonoBehaviour
                 animator.SetBool("Run", false);
                 //Attack();
                 attacking = true;
+                AudioManager.instance.PlaySfx(attackingSound);
             }
             else
             {
@@ -102,10 +104,12 @@ public class EnemyController : MonoBehaviour
             lifeBar.size = new Vector2(0, lifeBar.size.y);
             lifeBarBackground.size = new Vector2(0, lifeBarBackground.size.y);
             AudioManager.instance.PlaySfx(deathSound);
+            AudioManager.instance.PlaySfx(growlSound);
         }
         else
         {
             animator.SetTrigger("Hit");
+            AudioManager.instance.PlaySfx(hitSound);
         }
     }
 
@@ -125,6 +129,7 @@ public class EnemyController : MonoBehaviour
         if (col.tag == "Player")
         {
             col.gameObject.GetComponent<PlayerController>().TakeDamage(damage);
+            AudioManager.instance.PlaySfx(playerHitSound);
         }
     }
 }

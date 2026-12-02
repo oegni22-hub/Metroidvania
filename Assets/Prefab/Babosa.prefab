@@ -423,7 +423,11 @@ MonoBehaviour:
   lifeBar: {fileID: 2272135052333741743}
   lifeBarBackground: {fileID: 6124655300608367816}
   attackRate: 1
-  deathSound: {fileID: 8300000, guid: 361d82c6892b79e44abf69d55bfbd417, type: 3}
+  hitSound: {fileID: 8300000, guid: 41d9004218d3ded4fb9b0e37e1aad3d5, type: 3}
+  deathSound: {fileID: 8300000, guid: 41d9004218d3ded4fb9b0e37e1aad3d5, type: 3}
+  growlSound: {fileID: 0}
+  playerHitSound: {fileID: 8300000, guid: e9252a6b94d20e04d840b978db054f5e, type: 3}
+  attackingSound: {fileID: 8300000, guid: 0ed30fd5fe7d8a34e9126d8f31c8d5d6, type: 3}
 --- !u!1 &6734307660185122242
 GameObject:
   m_ObjectHideFlags: 0

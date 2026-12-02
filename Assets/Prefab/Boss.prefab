@@ -213,7 +213,11 @@ MonoBehaviour:
   lifeBar: {fileID: 8287319948025063510}
   lifeBarBackground: {fileID: 5585797700195614816}
   attackRate: 0
+  hitSound: {fileID: 0}
   deathSound: {fileID: 8300000, guid: 361d82c6892b79e44abf69d55bfbd417, type: 3}
+  growlSound: {fileID: 0}
+  playerHitSound: {fileID: 8300000, guid: e9252a6b94d20e04d840b978db054f5e, type: 3}
+  attackingSound: {fileID: 0}
   bossState: 0
   hitSprite: {fileID: 6650529810341041105}
   gema: {fileID: 8985649147297253879, guid: a3207109819159f42b092d09102e4d02, type: 3}
@@ -240,6 +244,8 @@ MonoBehaviour:
   minX: 5
   maxX: 32
   knockBackForce: 500
+  bossMusic: {fileID: 8300000, guid: 59bc9a55c7aff954794f02e2b629abb6, type: 3}
+  roarSound: {fileID: 8300000, guid: 4d5fa570a11be454489108d542fa93b6, type: 3}
 --- !u!1 &6650529810341041105
 GameObject:
   m_ObjectHideFlags: 0
@@ -3160,6 +3166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33deb6109b9c38649a74654365549fdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlAnimatorEnemies
+  fireThrowDemonio: {fileID: 0}
 --- !u!331 &680817004020635770
 SpriteMask:
   m_ObjectHideFlags: 0

@@ -173,6 +173,7 @@ MonoBehaviour:
   manaBar: {fileID: 1050880861}
   pocionesText: {fileID: 94737632}
   themeSong: {fileID: 8300000, guid: 018aac8249d84554883eb941d551e2f2, type: 3}
+  magicRechargeSound: {fileID: 8300000, guid: dadc981cf9a87f746b9646d1b6526154, type: 3}
 --- !u!1 &77425955
 GameObject:
   m_ObjectHideFlags: 0

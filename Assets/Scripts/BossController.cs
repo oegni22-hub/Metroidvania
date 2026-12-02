@@ -38,6 +38,10 @@ public class BossController : EnemyController
     [SerializeField] private float minX, maxX;
     [SerializeField] private float knockBackForce;
 
+    [Header("Audio")] 
+    [SerializeField] private AudioClip bossMusic;
+    [SerializeField] private AudioClip roarSound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -57,6 +61,7 @@ public class BossController : EnemyController
     void StartCombat()
     {
         ChangeState(BossStates.Roar);
+        AudioManager.instance.PlayMusic(bossMusic, true, 1);
     }
 
     // Update is called once per frame
@@ -110,6 +115,7 @@ public class BossController : EnemyController
         animator.SetBool("Roar", true);
         yield return new WaitForSeconds(0.5f);
         Camera.main.GetComponent<CameraController>().StartShake(3);
+        AudioManager.instance.PlaySfx(roarSound);
         yield return StartCoroutine(FallingRocks());
         animator.SetBool("Roar", false);
         yield return new WaitForSeconds(0.55f);

@@ -5,23 +5,22 @@ public class Door : MonoBehaviour
     //[SerializeField] private int id;
     private Animator anim;
     [SerializeField] private Animator loQueAbra;
+    private bool open;
+
+    [Header("Audio")]
+    [SerializeField] protected AudioClip palancaSound;
+    [SerializeField] protected AudioClip doorSound;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         anim = GetComponent<Animator>();
-        
-        /*for (int i = 0; i< GameManager.instance.scenarioData.DoorOpen[id] == true)
-         {
-            if (GameManager.instance.scenarioData.DoorOpen == true)
-            {
-                OpenDoor();
-            }
-         }*/
+        open = false;
         
         if (GameManager.instance.scenarioData.DoorOpen == true)
         {
             OpenDoor();
+            open = true;
         }
     }
 
@@ -33,7 +32,7 @@ public class Door : MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D col)
     {
-        if (col.tag == "Player")
+        if (col.tag == "Player" && !open)
         {
             OpenDoor();
         }
@@ -44,5 +43,8 @@ public class Door : MonoBehaviour
         loQueAbra.SetBool("Open", true);
         anim.SetTrigger("Open");
         GameManager.instance.scenarioData.DoorOpen = true;
+        AudioManager.instance.PlaySfx(palancaSound);
+        AudioManager.instance.PlaySfx(doorSound);
+        open = true;
     }
 }

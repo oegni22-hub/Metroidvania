@@ -33,7 +33,7 @@ public class SaveStoneController : MonoBehaviour
                 lm.UpdateLifeBar();
                 //recargar mana
                 GameManager.instance.gameData.Mana = GameManager.instance.gameData.MaxMana;
-                lm.UpdateManaBar();
+                lm.UpdateManaBar(true);
                 
                 GameManager.instance.SaveData();
                 particles.Play();

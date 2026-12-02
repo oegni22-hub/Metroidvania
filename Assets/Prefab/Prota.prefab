@@ -417,6 +417,9 @@ MonoBehaviour:
   deathSound: {fileID: 8300000, guid: 0df0382afbd06314e9d101220520f802, type: 3}
   dashSound: {fileID: 8300000, guid: 58f77933dea02fa42a55f2a51de72f63, type: 3}
   jumpSound: {fileID: 8300000, guid: a2e17565007b5034383f6173889fb294, type: 3}
+  swordSound: {fileID: 8300000, guid: 9700de512e910f643a18e27e60fe5226, type: 3}
+  swordHardAttack: {fileID: 8300000, guid: d06ffdf66a37a754d90707566d439b2b, type: 3}
+  stepsSound: {fileID: 8300000, guid: e33ae64801b177a49a57d1f94f4fe5a2, type: 3}
 --- !u!1 &8030090967618196601
 GameObject:
   m_ObjectHideFlags: 0

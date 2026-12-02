@@ -17,6 +17,7 @@ public class ArbolitoController : EnemyController
         if (Mathf.Abs(direction.x) <= distanceToAttack2)
         {
             animator.SetBool("Attack2", true);
+            AudioManager.instance.PlaySfx(attackingSound);
         }
         else
         {

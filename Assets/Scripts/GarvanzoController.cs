@@ -8,6 +8,9 @@ public class GarvanzoController : EnemyController
 
     [SerializeField] private GameObject escupitajo;
     [SerializeField] private Transform escupitajoSpawn;
+    
+    [Header("Audio")]
+    [SerializeField] protected AudioClip throwSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,6 +41,7 @@ public class GarvanzoController : EnemyController
             animator.SetTrigger("Attack");
             yield return new WaitForSeconds(0.2f);
             Instantiate(escupitajo, escupitajoSpawn.position, transform.rotation);
+            AudioManager.instance.PlaySfx(throwSound);
             yield return new WaitForSeconds(0.5f);
         }
     }

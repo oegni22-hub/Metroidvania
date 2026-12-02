@@ -16,6 +16,8 @@ public class LevelManager : MonoBehaviour
     
     [Header("Musica")] 
     [SerializeField] private AudioClip themeSong;
+    [Header("Audio")]
+    [SerializeField] private AudioClip magicRechargeSound;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,14 +48,22 @@ public class LevelManager : MonoBehaviour
         
     }
 
-    public void UpdateLifeBar()
+    public void UpdateLifeBar(bool sound = false)
     {
         lifeBar.fillAmount = GameManager.instance.gameData.Life / GameManager.instance.gameData.MaxLife;
+        if (sound)
+        {
+            AudioManager.instance.PlaySfx(magicRechargeSound);
+        }
     }
 
-    public void UpdateManaBar()
+    public void UpdateManaBar(bool sound = false)
     {
         manaBar.fillAmount = GameManager.instance.gameData.Mana / GameManager.instance.gameData.MaxMana;
+        if (sound)
+        {
+            AudioManager.instance.PlaySfx(magicRechargeSound);
+        }
     }
     
     public void UpdatePocionesText()
