@@ -41,7 +41,8 @@ public class BossController : EnemyController
 
     [Header("Audio")] 
     [SerializeField] private AudioClip bossMusic;
-    [SerializeField] private AudioClip roarSound, fallingRocksSound, stepsSound, heavyImpactFall, rollingSound, spikeThrowSound;
+    [SerializeField] private AudioClip roarSound, fallingRocksSound, stepsSound, heavyImpactFall, rollingSound, spikeThrowSound, 
+        spikeRechargeSound, jumpSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -217,6 +218,7 @@ public class BossController : EnemyController
         float t = 0;
         animator.SetBool("Jump", true);
         yield return new WaitForSeconds(0.7f);
+        AudioManager.instance.PlaySfx(jumpSound);
 
         //Parabola
         while (t < 1)
@@ -244,6 +246,7 @@ public class BossController : EnemyController
         AudioManager.instance.PlaySfx(spikeThrowSound);
         yield return new WaitForSeconds(2.5f);
         animator.SetBool("Spikes", false);
+        AudioManager.instance.PlaySfx(spikeRechargeSound);
         yield return new WaitForSeconds(0.83f);
         collider.size = new Vector2(3.8f, 2.5f);
         ChangeState(BossStates.Waiting);

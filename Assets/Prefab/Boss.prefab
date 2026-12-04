@@ -251,6 +251,8 @@ MonoBehaviour:
   heavyImpactFall: {fileID: 8300000, guid: 23b6959369ac552428d39e1dc136e81b, type: 3}
   rollingSound: {fileID: 8300000, guid: 522d79adc320aaf42940a1b251d75880, type: 3}
   spikeThrowSound: {fileID: 8300000, guid: 6ba531f38ab58df49a97693911f05699, type: 3}
+  spikeRechargeSound: {fileID: 8300000, guid: 89a512c3b4147f441be44198151cf85d, type: 3}
+  jumpSound: {fileID: 8300000, guid: fe7dae351257db14f9d5597adebb93c9, type: 3}
 --- !u!1 &6650529810341041105
 GameObject:
   m_ObjectHideFlags: 0

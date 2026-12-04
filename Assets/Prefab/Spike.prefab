@@ -174,4 +174,4 @@ MonoBehaviour:
   speed: 10
   rb: {fileID: 0}
   damage: 3
-  spikeImpactSound: {fileID: 8300000, guid: 752c6c406629e1149920fa5f5c6fa795, type: 3}
+  spikeImpactSound: {fileID: 8300000, guid: 361d82c6892b79e44abf69d55bfbd417, type: 3}

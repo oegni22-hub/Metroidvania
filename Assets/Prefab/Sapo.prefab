@@ -316,9 +316,9 @@ MonoBehaviour:
   attackRate: 2
   hitSound: {fileID: 8300000, guid: 5dd9ca3385b40e04c9f400283cef6f11, type: 3}
   deathSound: {fileID: 8300000, guid: 5dd9ca3385b40e04c9f400283cef6f11, type: 3}
-  growlSound: {fileID: 8300000, guid: 12e0c54c42595414eb56daf96d7ba556, type: 3}
+  growlSound: {fileID: 8300000, guid: da7e80b0824c2824eb1e65d1342176bd, type: 3}
   playerHitSound: {fileID: 8300000, guid: e9252a6b94d20e04d840b978db054f5e, type: 3}
-  attackingSound: {fileID: 8300000, guid: 12e0c54c42595414eb56daf96d7ba556, type: 3}
+  attackingSound: {fileID: 8300000, guid: da7e80b0824c2824eb1e65d1342176bd, type: 3}
 --- !u!1 &7057332880653204697
 GameObject:
   m_ObjectHideFlags: 0
