@@ -213,9 +213,9 @@ MonoBehaviour:
   lifeBar: {fileID: 8287319948025063510}
   lifeBarBackground: {fileID: 5585797700195614816}
   attackRate: 0
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 89393664b7e264c43911da1cd9efcfda, type: 3}
   deathSound: {fileID: 8300000, guid: 361d82c6892b79e44abf69d55bfbd417, type: 3}
-  growlSound: {fileID: 0}
+  growlSound: {fileID: 8300000, guid: 0e1d70b280ebfab49a0efb887d3dd210, type: 3}
   playerHitSound: {fileID: 8300000, guid: e9252a6b94d20e04d840b978db054f5e, type: 3}
   attackingSound: {fileID: 0}
   bossState: 0
@@ -246,6 +246,11 @@ MonoBehaviour:
   knockBackForce: 500
   bossMusic: {fileID: 8300000, guid: 59bc9a55c7aff954794f02e2b629abb6, type: 3}
   roarSound: {fileID: 8300000, guid: 4d5fa570a11be454489108d542fa93b6, type: 3}
+  fallingRocksSound: {fileID: 8300000, guid: cf4261b9bff9b2842af048e1b424d794, type: 3}
+  stepsSound: {fileID: 8300000, guid: cc56fe1f90b94b54f9b816e06662f3de, type: 3}
+  heavyImpactFall: {fileID: 8300000, guid: 23b6959369ac552428d39e1dc136e81b, type: 3}
+  rollingSound: {fileID: 8300000, guid: 522d79adc320aaf42940a1b251d75880, type: 3}
+  spikeThrowSound: {fileID: 8300000, guid: 6ba531f38ab58df49a97693911f05699, type: 3}
 --- !u!1 &6650529810341041105
 GameObject:
   m_ObjectHideFlags: 0

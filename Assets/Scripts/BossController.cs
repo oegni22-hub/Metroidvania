@@ -21,6 +21,7 @@ public class BossController : EnemyController
     [Header("Rolling Attack")] [SerializeField]
     private float rollSpeed;
     private bool rolling = false;
+    private bool moving = false;
     
     [Header("Movement")] 
     [SerializeField] private Transform pointToMove;
@@ -40,7 +41,7 @@ public class BossController : EnemyController
 
     [Header("Audio")] 
     [SerializeField] private AudioClip bossMusic;
-    [SerializeField] private AudioClip roarSound;
+    [SerializeField] private AudioClip roarSound, fallingRocksSound, stepsSound, heavyImpactFall, rollingSound, spikeThrowSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -116,6 +117,7 @@ public class BossController : EnemyController
         yield return new WaitForSeconds(0.5f);
         Camera.main.GetComponent<CameraController>().StartShake(3);
         AudioManager.instance.PlaySfx(roarSound);
+        AudioManager.instance.PlaySfx(fallingRocksSound);
         yield return StartCoroutine(FallingRocks());
         animator.SetBool("Roar", false);
         yield return new WaitForSeconds(0.55f);
@@ -143,6 +145,7 @@ public class BossController : EnemyController
         animator.SetBool("Roll", true);
         yield return new WaitForSeconds(1.292f);
         rolling = true;
+        StartCoroutine(RollSound());
         runingParticles.gameObject.SetActive(true);
         runingParticles.Play();
         collider.size = new Vector2(2.5f, 2.5f);
@@ -152,6 +155,8 @@ public class BossController : EnemyController
             yield return null;
         }
         Camera.main.GetComponent<CameraController>().StartShake(0.5f);
+        StopCoroutine(RollSound());
+        AudioManager.instance.PlaySfx(heavyImpactFall);
         collider.size = new Vector2(3.8f, 2.5f);
         animator.SetBool("Roll", false);
         rb.linearVelocity = Vector2.zero;
@@ -163,8 +168,19 @@ public class BossController : EnemyController
         ChangeState(BossStates.Waiting);
     }
 
+    IEnumerator RollSound()
+    {
+        while (rolling)
+        {
+            AudioManager.instance.PlaySfx(rollingSound);
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+
     IEnumerator Movement()
     {
+        StartCoroutine(Steps());
+        moving = true;
         LookTo(pointToMove);
         animator.SetBool("Walk", true);
 
@@ -188,6 +204,8 @@ public class BossController : EnemyController
         }
         runingParticles.Pause();
         runingParticles.gameObject.SetActive(false);
+        moving = false;
+        StopCoroutine(Steps());
 
         ChangeState(BossStates.Waiting);
     }
@@ -211,6 +229,7 @@ public class BossController : EnemyController
             yield return null;
         }
         Camera.main.GetComponent<CameraController>().StartShake(0.5f);
+        AudioManager.instance.PlaySfx(heavyImpactFall);
         animator.SetBool("Jump", false);
         //          Poner particulas aterrizar
         yield return new WaitForSeconds(0.58f);
@@ -222,6 +241,7 @@ public class BossController : EnemyController
         animator.SetBool("Spikes", true);
         yield return new WaitForSeconds(0.5f);
         collider.size = new Vector2(2.5f, 2.5f);
+        AudioManager.instance.PlaySfx(spikeThrowSound);
         yield return new WaitForSeconds(2.5f);
         animator.SetBool("Spikes", false);
         yield return new WaitForSeconds(0.83f);
@@ -242,6 +262,18 @@ public class BossController : EnemyController
     {
         yield return new WaitForSeconds(0.5f);
         Instantiate(gema, new Vector3(transform.position.x, transform.position.y + 2, transform.position.z), transform.rotation);
+    }
+    
+    IEnumerator Steps()
+    {
+        while (!isDead)
+        {
+            if (moving)
+            {
+                AudioManager.instance.PlaySfx(stepsSound);
+            }
+            yield return new WaitForSeconds(0.3f);
+        }
     }
 
     public override void TakeDamage(float damage)

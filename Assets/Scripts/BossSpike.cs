@@ -5,6 +5,9 @@ public class BossSpike : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private float damage;
+
+    [SerializeField] private AudioClip spikeImpactSound;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,8 +31,10 @@ public class BossSpike : MonoBehaviour
         if (col.tag == "Player")
         {
             col.gameObject.GetComponent<PlayerController>().TakeDamage(damage);
+            AudioManager.instance.PlaySfx(spikeImpactSound);
             Destroy(gameObject);
         }
+        AudioManager.instance.PlaySfx(spikeImpactSound);
         Destroy(gameObject);
     }
 }
