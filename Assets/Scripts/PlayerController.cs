@@ -89,8 +89,9 @@ public class PlayerController : MonoBehaviour
         }
         
         //Slide
-        if (Input.GetKeyDown(KeyCode.X) && dash && GameManager.instance.gameData.Slide)
+        if (Input.GetKeyDown(KeyCode.F) && dash && GameManager.instance.gameData.Slide)
         {
+            slide = true;
             dash = false;
             animator.SetTrigger("Slide");
             AudioManager.instance.PlaySfx(dashSound);
@@ -225,6 +226,8 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocityX = dashSpeed * inputX;
             yield return null;
         }
+
+        slide = false;
         StartCoroutine(DashCountdawn());
     }
 
@@ -302,6 +305,11 @@ public class PlayerController : MonoBehaviour
         if (col.tag == "Enemy")
         {
             col.gameObject.GetComponent<EnemyController>().TakeDamage(GameManager.instance.gameData.Damage);
+        }
+
+        if (col.tag == "Destruible" && slide)
+        {
+            Destroy(col.gameObject);
         }
     }
 
