@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour
     private bool canMove = true;
     private bool moving = false;
     private bool isGrounded;
+    private bool slide;
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -83,6 +84,15 @@ public class PlayerController : MonoBehaviour
         {
             dash = false;
             animator.SetTrigger("Dash");
+            AudioManager.instance.PlaySfx(dashSound);
+            StartCoroutine(DashDuration());
+        }
+        
+        //Slide
+        if (Input.GetKeyDown(KeyCode.X) && dash && GameManager.instance.gameData.Slide)
+        {
+            dash = false;
+            animator.SetTrigger("Slide");
             AudioManager.instance.PlaySfx(dashSound);
             StartCoroutine(DashDuration());
         }

@@ -29,6 +29,9 @@ public class Gema : MonoBehaviour
             case "AugMaxMana":
                 if (GameManager.instance.gameData.MaxMana > 30) { Destroy(gameObject); }
                 break;
+            case "Slide":
+                if (GameManager.instance.gameData.Slide == true) { Destroy(gameObject); }
+                break;
             default:
                 
                 break;
@@ -72,6 +75,11 @@ public class Gema : MonoBehaviour
                     GameManager.instance.gameData.Mana = GameManager.instance.gameData.MaxMana;
                     lm = GameObject.Find("LevelManager").GetComponent<LevelManager>();
                     lm.UpdateManaBar();
+                    break;
+                case "Slide":
+                    GameManager.instance.gameData.Slide = true;
+                    particles.Play();
+                    Time.timeScale = 0;
                     break;
                 default:
                     
