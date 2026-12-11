@@ -169,7 +169,7 @@ MonoBehaviour:
   gemsPanel: {fileID: 0}
   gameOverPanel: {fileID: 0}
   winPanel: {fileID: 0}
-  pausePanel: {fileID: 0}
+  pausePanel: {fileID: 2024573979}
   lifeBar: {fileID: 1971604042}
   manaBar: {fileID: 1050880861}
   pocionesText: {fileID: 94737632}
@@ -6734,6 +6734,9 @@ MonoBehaviour:
     maxJumps: 1
     damage: 2
     currency: 0
+    slide: 0
+    dash: 0
+    magicAttack: 0
     scene: 1
     savePosition: {x: 0, y: 0, z: 0}
   scenarioData:

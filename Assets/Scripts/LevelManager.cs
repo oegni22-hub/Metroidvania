@@ -93,6 +93,7 @@ public class LevelManager : MonoBehaviour
     public void ShowPausePanel()
     {
         Time.timeScale = 0;
+        pausePanel.transform.GetChild(0).GetComponent<Button>().Select();
         pausePanel.SetActive(true);
     }
     
@@ -130,6 +131,7 @@ public class LevelManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         gameOverPanel.SetActive(true);
+        gameOverPanel.transform.GetChild(1).GetComponent<Button>().Select();
         Time.timeScale = 0;
     }
 }
