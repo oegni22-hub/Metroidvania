@@ -743,7 +743,7 @@ MonoBehaviour:
   gemsPanel: {fileID: 1167001117}
   gameOverPanel: {fileID: 687755216}
   winPanel: {fileID: 1845687028}
-  pausePanel: {fileID: 0}
+  pausePanel: {fileID: 72242745}
   lifeBar: {fileID: 1957008549}
   manaBar: {fileID: 1255103095}
   pocionesText: {fileID: 1211908808}
@@ -1252,6 +1252,9 @@ MonoBehaviour:
     maxJumps: 2
     damage: 5
     currency: 0
+    slide: 0
+    dash: 0
+    magicAttack: 0
     scene: 1
     savePosition: {x: 0, y: 0, z: 0}
   scenarioData:
@@ -6883,7 +6886,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 0.5018867, g: 0.3271486, b: 0.18465637, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -6947,7 +6950,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 1
+      scalar: 0.33
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -11448,6 +11451,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2390448164242774267, guid: 249205706bf19c2459fb6b479754045d, type: 3}
+      propertyPath: life
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 2390448164242774267, guid: 249205706bf19c2459fb6b479754045d, type: 3}
       propertyPath: pointToMove
       value: 

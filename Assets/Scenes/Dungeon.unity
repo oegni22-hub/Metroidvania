@@ -6719,7 +6719,7 @@ MonoBehaviour:
   gemsPanel: {fileID: 1167001117}
   gameOverPanel: {fileID: 1636155454}
   winPanel: {fileID: 0}
-  pausePanel: {fileID: 0}
+  pausePanel: {fileID: 668418891}
   lifeBar: {fileID: 1957008549}
   manaBar: {fileID: 1255103095}
   pocionesText: {fileID: 1211908808}
@@ -23220,7 +23220,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6035420719036081592, guid: 552dd8d2e59d6214081271a3447dc3df, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.615101
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6035420719036081592, guid: 552dd8d2e59d6214081271a3447dc3df, type: 3}
       propertyPath: m_LocalRotation.w
@@ -23249,6 +23249,10 @@ PrefabInstance:
     - target: {fileID: 6035420719036081592, guid: 552dd8d2e59d6214081271a3447dc3df, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8962297420329918794, guid: 552dd8d2e59d6214081271a3447dc3df, type: 3}
+      propertyPath: m_SortingOrder
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24546,7 +24550,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6035420719036081592, guid: 552dd8d2e59d6214081271a3447dc3df, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.615101
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6035420719036081592, guid: 552dd8d2e59d6214081271a3447dc3df, type: 3}
       propertyPath: m_LocalRotation.w

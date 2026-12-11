@@ -31,7 +31,10 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        /*if (Input.GetKeyDown(KeyCode.Space))
+        {
+            DeleteAllSaves();
+        }*/
     }
     
     public void SaveData()
@@ -53,5 +56,12 @@ public class GameManager : MonoBehaviour
         scenarioData = JsonUtility.FromJson<ScenarioData>(data2);
     }
     
+    /*public void DeleteAllSaves()
+    {
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
+
+        Debug.Log("Murió todo");
+    }*/
 
 }

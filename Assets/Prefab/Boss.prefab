@@ -209,7 +209,7 @@ MonoBehaviour:
   speed: 2
   distanceToAttack: 1
   damage: 5
-  life: 100
+  life: 500
   lifeBar: {fileID: 8287319948025063510}
   lifeBarBackground: {fileID: 5585797700195614816}
   attackRate: 0
