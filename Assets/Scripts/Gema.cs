@@ -20,7 +20,7 @@ public class Gema : MonoBehaviour
             case "Dash":
                 if (GameManager.instance.gameData.Dash == true) { Destroy(gameObject); }
                 break;
-            case "MagicAtack":
+            case "MagicAttack":
                 if (GameManager.instance.gameData.MagicAttack == true) { Destroy(gameObject); }
                 break;
             case "AugMaxLife":
@@ -61,7 +61,7 @@ public class Gema : MonoBehaviour
                     Time.timeScale = 0;
                     col.gameObject.GetComponent<PlayerController>().SetDashTrue();
                     break;
-                case "MagicAtack":
+                case "MagicAttack":
                     GameManager.instance.gameData.MagicAttack = true;
                     particles.Play();
                     Time.timeScale = 0;
