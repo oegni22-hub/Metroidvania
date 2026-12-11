@@ -15,6 +15,7 @@ public class GameData
     [SerializeField] private float damage;
     [SerializeField] private int currency;
     [SerializeField] private bool slide;
+    [SerializeField] private bool dash;
     
     [SerializeField] private int scene;
     [SerializeField] private Vector3 savePosition;
@@ -31,6 +32,7 @@ public class GameData
         potionsCount = 3;
         scene = 1;
         slide = false;
+        dash = false;
     }
     
     //
@@ -74,6 +76,12 @@ public class GameData
     {
         get { return currency; }
         set { currency = value; }
+    }
+
+    public bool Dash
+    {
+        get { return dash; }
+        set { dash = value; }
     }
 
     public bool Slide

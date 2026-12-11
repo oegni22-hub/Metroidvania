@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     
     [Header("Dash")]
     [SerializeField] private float dashSpeed;
-    private bool dash = true;
+    private bool dash;
     [SerializeField] private float dashCoolDawn;
     [SerializeField] private SpriteRenderer staminaBar;
     [SerializeField] private SpriteRenderer staminaBackground;
@@ -49,6 +49,7 @@ public class PlayerController : MonoBehaviour
         animator =transform.GetChild(0).GetComponent<Animator>();
         lm = GameObject.Find("LevelManager").GetComponent<LevelManager>();
         StartCoroutine(Steps());
+        dash = GameManager.instance.gameData.Dash;
     }
 
     // Update is called once per frame
@@ -185,6 +186,11 @@ public class PlayerController : MonoBehaviour
             AudioManager.instance.PlaySfx(potion);
             StartCoroutine(LifeRecharge());
         }
+    }
+
+    public void SetDashTrue()
+    {
+        dash = true;
     }
 
     IEnumerator Steps()
