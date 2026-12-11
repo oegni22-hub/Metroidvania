@@ -167,7 +167,7 @@ public class PlayerController : MonoBehaviour
         }
         
         //Magic Attack
-        if (Input.GetButtonDown("Magic") && isGrounded && GameManager.instance.gameData.Mana >= fireExpence)
+        if (Input.GetButtonDown("Magic") && isGrounded && GameManager.instance.gameData.Mana >= fireExpence && GameManager.instance.gameData.MagicAttack)
         {
             animator.SetTrigger("Magic");
             Instantiate(fire, new Vector3(transform.position.x, transform.position.y + 0.7f, transform.position.z), transform.rotation);

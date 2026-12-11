@@ -16,6 +16,7 @@ public class GameData
     [SerializeField] private int currency;
     [SerializeField] private bool slide;
     [SerializeField] private bool dash;
+    [SerializeField] private bool magicAttack;
     
     [SerializeField] private int scene;
     [SerializeField] private Vector3 savePosition;
@@ -89,6 +90,13 @@ public class GameData
         get { return slide; }
         set { slide = value; }
     }
+
+    public bool MagicAttack
+    {
+        get { return magicAttack; }
+        set { magicAttack = value; }
+    }
+
     public int Scene
     {
         get { return scene; }
