@@ -72,6 +72,7 @@ public class MainMenuManager : MonoBehaviour
             GameManager.instance.scenarioData = scene;
         }
         AudioManager.instance.PlaySfx(select);
+        Time.timeScale = 1;
         SceneManager.LoadScene(GameManager.instance.gameData.Scene);
     }
 }

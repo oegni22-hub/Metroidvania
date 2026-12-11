@@ -87,6 +87,12 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(DashDuration());
         }
         
+        //Menu pausa
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            lm.ShowPausePanel();
+        }
+        
         //Animation
         if (inputX != 0)
         {

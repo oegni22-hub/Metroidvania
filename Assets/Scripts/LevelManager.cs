@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private Transform [] spawnPoint;
-    [SerializeField] private GameObject gemsPanel, gameOverPanel, winPanel;
+    [SerializeField] private GameObject gemsPanel, gameOverPanel, winPanel, pausePanel;
 
     [Header("Player Visible Data")]
     [SerializeField] private Image lifeBar;
@@ -88,6 +88,18 @@ public class LevelManager : MonoBehaviour
     {
         gemsPanel.SetActive(false);
         winPanel.SetActive(true);
+    }
+
+    public void ShowPausePanel()
+    {
+        Time.timeScale = 0;
+        pausePanel.SetActive(true);
+    }
+    
+    public void ContinueButtonPausePanel()
+    {
+        Time.timeScale = 1;
+        pausePanel.SetActive(false);
     }
 
     public void RestartButton()

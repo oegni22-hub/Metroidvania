@@ -63,7 +63,7 @@ public class Gema : MonoBehaviour
                     particles.Play();
                     Time.timeScale = 0;
                     GameManager.instance.gameData.Life = GameManager.instance.gameData.MaxLife;
-                    lm.UpdateLifeBar();
+                    lm.UpdateLifeBar( true);
                     break;
                 case "AugMaxMana":
                     GameManager.instance.gameData.MaxMana = 50;
