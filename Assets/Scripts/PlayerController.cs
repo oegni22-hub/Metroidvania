@@ -99,12 +99,6 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(DashDuration());
         }
         
-        //Menu pausa
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            lm.ShowPausePanel();
-        }
-        
         //Animation
         if (inputX != 0)
         {
@@ -179,7 +173,8 @@ public class PlayerController : MonoBehaviour
         }
         
         //Poció vida
-        if (Input.GetKeyDown(KeyCode.E) && GameManager.instance.gameData.PotionsCount > 0)
+        if (Input.GetKeyDown(KeyCode.E) && GameManager.instance.gameData.PotionsCount > 0 &&
+            GameManager.instance.gameData.Life < GameManager.instance.gameData.MaxLife)
         {
             GameManager.instance.gameData.PotionsCount -= 1;
             lm.UpdatePocionesText();

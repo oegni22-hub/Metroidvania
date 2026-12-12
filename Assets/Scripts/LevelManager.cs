@@ -8,6 +8,7 @@ public class LevelManager : MonoBehaviour
 {
     [SerializeField] private Transform [] spawnPoint;
     [SerializeField] private GameObject gemsPanel, gameOverPanel, winPanel, pausePanel;
+    private bool panelPausaActivo = false;
 
     [Header("Player Visible Data")]
     [SerializeField] private Image lifeBar;
@@ -45,7 +46,29 @@ public class LevelManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Menu pausa
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            PanelPausa();
+        }
         
+    }
+
+    void PanelPausa()
+    {
+        if (panelPausaActivo)
+        {
+            Time.timeScale = 0;
+            pausePanel.SetActive(false);
+            panelPausaActivo = false;
+        }
+        else
+        {
+            Time.timeScale = 0;
+            pausePanel.transform.GetChild(0).GetComponent<Button>().Select();
+            pausePanel.SetActive(true);
+            panelPausaActivo = true;
+        }
     }
 
     public void UpdateLifeBar(bool sound = false)
@@ -89,18 +112,12 @@ public class LevelManager : MonoBehaviour
         gemsPanel.SetActive(false);
         winPanel.SetActive(true);
     }
-
-    public void ShowPausePanel()
-    {
-        Time.timeScale = 0;
-        pausePanel.transform.GetChild(0).GetComponent<Button>().Select();
-        pausePanel.SetActive(true);
-    }
     
     public void ContinueButtonPausePanel()
     {
         Time.timeScale = 1;
         pausePanel.SetActive(false);
+        panelPausaActivo = false;
     }
 
     public void RestartButton()

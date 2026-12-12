@@ -63,6 +63,9 @@ public class MainMenuManager : MonoBehaviour
         {
             GameManager.instance.LoadData();
             GameManager.instance.isFromLoad = true;
+            AudioManager.instance.PlaySfx(select);
+            Time.timeScale = 1;
+            SceneManager.LoadScene(GameManager.instance.gameData.Scene);
         }
         else
         {
@@ -70,9 +73,9 @@ public class MainMenuManager : MonoBehaviour
             ScenarioData scene = new ScenarioData();
             GameManager.instance.gameData = inicio;
             GameManager.instance.scenarioData = scene;
+            AudioManager.instance.PlaySfx(select);
+            Time.timeScale = 1;
+            SceneManager.LoadScene("Tutorial");
         }
-        AudioManager.instance.PlaySfx(select);
-        Time.timeScale = 1;
-        SceneManager.LoadScene(GameManager.instance.gameData.Scene);
     }
 }

@@ -65,7 +65,6 @@ public class EnemyController : MonoBehaviour
                 animator.SetBool("Run", false);
                 //Attack();
                 attacking = true;
-                AudioManager.instance.PlaySfx(attackingSound);
             }
             else
             {

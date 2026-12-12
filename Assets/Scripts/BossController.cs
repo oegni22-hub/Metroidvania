@@ -257,14 +257,6 @@ public class BossController : EnemyController
         StopAllCoroutines();
         OnBossDefeated();
         GameManager.instance.scenarioData.Boss1Defeated = true;
-        //Soltar loot
-        StartCoroutine(SoltarLoot());
-    }
-
-    IEnumerator SoltarLoot()
-    {
-        yield return new WaitForSeconds(0.5f);
-        Instantiate(gema, new Vector3(transform.position.x, transform.position.y + 2, transform.position.z), transform.rotation);
     }
     
     IEnumerator Steps()
